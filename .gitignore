@@ -1,0 +1,23 @@
+# Credentials and local configuration
+.env
+.env.*
+*.key
+*.pem
+
+# Patient data and model outputs
+data/
+patient_data/
+results/
+outputs/
+*.xlsx
+*.xls
+*.csv
+*.json
+*.jsonl
+
+# Local/runtime files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+

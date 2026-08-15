@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these prompts, please cite the accompanying manuscript and this repository release."
+title: "ARTS-LLM Prompts for Tumor Response, Safety, and Treatment Suitability Assessment"
+type: software
+version: 1.0.0
+date-released: 2026-08-15
+authors:
+  - family-names: "Wang"
+    given-names: "Jiao"
+license: CC-BY-4.0
+keywords:
+  - hepatocellular carcinoma
+  - mRECIST
+  - large language model
+  - adverse events
+  - treatment decision support
+
