@@ -77,7 +77,7 @@ This repository contains prompts only. It intentionally excludes patient-level c
 
 ## Citation
 
-Please cite the accompanying manuscript and the archived repository release. Before first publication, replace the author placeholders in `CITATION.cff` and create a tagged GitHub release. Connecting the repository to Zenodo is recommended so the exact release receives a DOI.
+Please cite the accompanying manuscript and the archived repository release. Connecting the repository to Zenodo is recommended so the exact release receives a DOI.
 
 ## License
 
