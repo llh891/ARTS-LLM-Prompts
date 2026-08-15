@@ -58,7 +58,7 @@ CTCAE v6.0 criteria were used as an external retrieval resource for adverse-even
 
 **Input:** DCR/ORR results, clinical adverse events with CTCAE grades and evidence, and five-domain laboratory toxicity results.
 
-**Process:** assign tumor-benefit grade `E`, clinical adverse-event tolerance `A`, organ-function tolerance `T`, and final safety grade `S = min(A, T)`; then apply the prespecified benefit-safety decision matrix.
+**Process:** assign tumor-benefit grade `E` from DCR/ORR, clinical adverse-event tolerance `A` from the highest clinical CTCAE grade, and organ-function tolerance `T` primarily from the change in pre/post-treatment ALBI grade while retaining the five laboratory-toxicity domains as supporting safety evidence. The final safety grade is `S = min(A, T)`, after which the prespecified benefit-safety decision matrix is applied.
 
 **Output:** one of four structured recommendations: continue current treatment, adjust and continue, replace the current treatment strategy, or insufficient data requiring physician review. The output is decision support and does not replace physician judgment.
 
@@ -82,4 +82,3 @@ Please cite the accompanying manuscript and the archived repository release. Bef
 ## License
 
 Unless otherwise stated, the original prompt text and repository documentation are released under the Creative Commons Attribution 4.0 International license. Third-party clinical standards and terminology resources are not included and remain subject to their respective terms.
-
