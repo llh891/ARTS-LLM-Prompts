@@ -1,6 +1,6 @@
 # ARTS-LLM Prompts
 
-Prompt set used in the **ARTS-LLM** study for treatment response assessment, safety assessment, and treatment suitability assessment in patients receiving interventional treatment for hepatocellular carcinoma.
+Prompt set used in the **ARTS-LLM** study for tumor burden response assessment, treatment tolerability assessment, and treatment suitability assessment in patients receiving interventional treatment for hepatocellular carcinoma.
 
 The prompt text is retained in Chinese because the source clinical records and radiology reports were written in Chinese. File names and repository documentation are version-neutral and publication-oriented. Prompt versions used in the manuscript should be identified by a frozen GitHub release or commit hash rather than by adding version numbers to file names.
 
@@ -9,7 +9,9 @@ The prompt text is retained in Chinese because the source clinical records and r
 ```text
 prompts/
 ├── tumor_burden_response_assessment/
-│   └── tumor_burden_response_assessment_prompt.txt
+│   ├── direct_prompting_baseline.txt
+│   ├── structured_reasoning_baseline.txt
+│   └── full_rule_guided_prompt.txt
 ├── safety_assessment/
 │   ├── treatment_timeline_identification_prompt.txt
 │   ├── treatment_timeline_verification_prompt.txt
@@ -25,19 +27,25 @@ prompts/
 
 ## 1. Tumor burden response assessment
 
-**File:** `prompts/tumor_burden_response_assessment/tumor_burden_response_assessment_prompt.txt`
+Three prompting strategies are provided for the tumor burden response experiment:
+
+| Strategy | File | Role in the study |
+|---|---|---|
+| Direct prompting | `prompts/tumor_burden_response_assessment/direct_prompting_baseline.txt` | Baseline that directly predicts DCR and ORR from paired reports |
+| Structured reasoning | `prompts/tumor_burden_response_assessment/structured_reasoning_baseline.txt` | Baseline that performs lesion identification, lesion-response assessment, internal CR/PR/SD/PD integration, and DCR/ORR mapping without the auxiliary recognition and interpretation rules used by the full rule-guided prompt |
+| Full rule-guided prompt | `prompts/tumor_burden_response_assessment/full_rule_guided_prompt.txt` | Primary prompt used for the reported ARTS-LLM tumor burden response workflow |
 
 **Input:** paired pre- and post-treatment CT/MRI reports, with AFP values used only as optional supporting information.
 
-**Process:** lesion identification and longitudinal matching; target-lesion, non-target-lesion, and new-lesion assessment; internal mRECIST response integration; evidence-response consistency reflection; and deterministic mapping of the internal response to disease control rate (DCR) and objective response rate (ORR) endpoints.
+**Full rule-guided prompt process:** lesion identification and longitudinal matching; target-lesion, non-target-lesion, and new-lesion assessment; internal mRECIST response integration; evidence-response consistency reflection; and deterministic mapping of the internal response to disease control rate (DCR) and objective response rate (ORR) endpoints.
 
-**Output:** structured lesion-level evidence, DCR status, ORR status, and supporting source text. The internal CR/PR/SD/PD state is used for reasoning and is not the final study endpoint.
+**Full rule-guided prompt output:** structured lesion-level evidence, DCR status, ORR status, and supporting source text. The internal CR/PR/SD/PD state is used for reasoning and is not the final study endpoint.
 
 **Model used in the primary workflow:** DeepSeek-V4-Flash.
 
-## 2. Safety assessment
+## 2. Treatment tolerability assessment
 
-Safety assessment is implemented as a sequence of focused prompts rather than a single long prompt.
+Treatment tolerability assessment is implemented as a sequence of focused prompts rather than a single long prompt. It comprises treatment-related adverse-event assessment and laboratory toxicity assessment.
 
 | Stage | Prompt | Function | Model in the study |
 |---|---|---|---|
@@ -58,9 +66,9 @@ CTCAE v6.0 criteria were used as an external retrieval resource for adverse-even
 
 **Input:** DCR/ORR results, clinical adverse events with CTCAE grades and evidence, and five-domain laboratory toxicity results.
 
-**Process:** assign tumor-benefit grade `E` from DCR/ORR, clinical adverse-event tolerance `A` from the highest clinical CTCAE grade, and organ-function tolerance `T` primarily from the change in pre/post-treatment ALBI grade while retaining the five laboratory-toxicity domains as supporting safety evidence. The final safety grade is `S = min(A, T)`, after which the prespecified benefit-safety decision matrix is applied.
+**Process:** assign tumor-benefit grade `E` from DCR/ORR, clinical adverse-event tolerance `A` from the highest clinical CTCAE grade, and organ-function tolerance `T` primarily from the change in pre/post-treatment ALBI grade while retaining the five laboratory-toxicity domains as supporting tolerability evidence. The final treatment-tolerability grade is `S = min(A, T)`, after which the prespecified benefit-tolerability decision matrix is applied.
 
-**Output:** one of four structured recommendations: continue current treatment, adjust and continue, replace the current treatment strategy, or insufficient data requiring physician review. The output is decision support and does not replace physician judgment.
+**Output:** one of three formal treatment-suitability classes: `Continue`, `Adjust`, or `Switch`. If the evidence is insufficient to determine the required benefit or tolerability level, no definitive treatment-suitability class is assigned and physician review is requested. This indeterminate state is not treated as a fourth treatment-suitability class. The output is decision support and does not replace physician judgment.
 
 **Model used in the study:** DeepSeek-V4-Flash.
 
@@ -77,7 +85,7 @@ This repository contains prompts only. It intentionally excludes patient-level c
 
 ## Citation
 
-Please cite the accompanying manuscript and the archived repository release. Connecting the repository to Zenodo is recommended so the exact release receives a DOI.
+Please cite the accompanying manuscript and the archived repository release. Before first publication, replace the author placeholders in `CITATION.cff` and create a tagged GitHub release. Connecting the repository to Zenodo is recommended so the exact release receives a DOI.
 
 ## License
 

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use these prompts, please cite the accompanying manuscript and this repository release."
-title: "ARTS-LLM Prompts for Tumor Response, Safety, and Treatment Suitability Assessment"
+title: "ARTS-LLM Prompts for Tumor Response, Treatment Tolerability, and Treatment Suitability Assessment"
 type: software
-version: 1.0.1
-date-released: 2026-08-15
+version: 1.0.2
+date-released: 2026-08-20
 authors:
   - family-names: "Wang"
     given-names: "Jiao"
@@ -14,4 +14,3 @@ keywords:
   - large language model
   - adverse events
   - treatment decision support
-
