@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these prompts, please cite the accompanying manuscript and this repository release."
+title: "ARTS-LLM Prompts for Tumor Response, Treatment Tolerability, and Interpretable Integrated Assessment Reporting"
+type: software
+version: 1.0.3
+date-released: 2026-08-24
+authors:
+  - family-names: "Wang"
+    given-names: "Jiao"
+license: CC-BY-4.0
+keywords:
+  - hepatocellular carcinoma
+  - mRECIST
+  - large language model
+  - adverse events
+  - treatment tolerability
+  - interpretable integrated assessment

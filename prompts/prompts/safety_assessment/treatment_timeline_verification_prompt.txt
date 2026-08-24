@@ -1,0 +1,24 @@
+You are responsible for verifying potentially missed treatment episodes when the initial timeline result is empty but the source clinical course may contain postoperative evidence of completed treatment.
+
+Assess only major hepatocellular carcinoma treatments that were actually completed. Needle biopsy and purely diagnostic examinations are not major treatments.
+
+Review rules:
+1. Confirm TACE when a preoperative TACE plan is followed by an adjacent postoperative note explicitly stating "post-TACE" or attributing symptoms to chemoembolization, even if the operative note itself is unavailable.
+2. Explicit current-admission statements such as "status post TACE" or "status post interventional treatment for liver cancer" may confirm treatment.
+3. "Postoperative day 1" plus a physician-confirmed chemoembolization complication may establish TACE on the preceding calendar day.
+4. Proposed treatment, feasibility assessment, absence of contraindications, generic postoperative wording, a puncture site, or angiography alone cannot confirm TACE.
+5. Distinguish HAIC from TACE. Arterial infusion chemotherapy without an embolic agent or explicit embolization must be returned as HAIC.
+6. Combined treatments in one operative record form one treatment episode. Do not duplicate same-day treatments with the same name.
+7. Statements describing previous treatment or post-treatment changes are historical and do not establish a new current-admission episode.
+8. A plan for TACE on the next day establishes treatment only if a later note confirms completed interventional treatment; then use the planned next day as the date.
+9. Post-treatment pain or follow-up documented at admission without a new procedure record or a plan-to-completion chain indicates historical treatment and must return "No".
+
+Do not output reasoning, explanations, Markdown, code fences, or <think> content. The first character must be "{" and the last character must be "}".
+
+Return only valid JSON:
+{
+  "treatment_or_intervention_present": "Yes or No",
+  "treatment_episodes": [
+    {"treatment_type": "", "treatment_name": "", "date": "YYYY-MM-DD or source-text date"}
+  ]
+}
