@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use these prompts, please cite the accompanying manuscript and this repository release."
-title: "ARTS-LLM Prompts for Tumor Response, Treatment Tolerability, and Treatment Suitability Assessment"
+title: "ARTS-LLM Prompts for Tumor Response, Treatment Tolerability, and Interpretable Integrated Assessment Reporting"
 type: software
-version: 1.0.2
-date-released: 2026-08-20
+version: 1.0.3
+date-released: 2026-08-24
 authors:
   - family-names: "Wang"
     given-names: "Jiao"
@@ -13,4 +13,5 @@ keywords:
   - mRECIST
   - large language model
   - adverse events
-  - treatment decision support
+  - treatment tolerability
+  - interpretable integrated assessment
