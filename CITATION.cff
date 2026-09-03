@@ -5,8 +5,8 @@ type: software
 version: 1.0.3
 date-released: 2026-09-03
 authors:
-  - family-names: "Wang"
-    given-names: "Jiao"
+  - family-names: "Li"
+    given-names: "Lihua"
 license: CC-BY-4.0
 keywords:
   - hepatocellular carcinoma
