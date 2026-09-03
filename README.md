@@ -1,6 +1,6 @@
 # ARTS-LLM Prompts
 
-English-language prompt set corresponding to the ARTS-LLM workflow for tumor burden response assessment, treatment tolerability assessment, and generation of an Interpretable Integrated Assessment Report in patients receiving interventional treatment for hepatocellular carcinoma.
+English-language prompt set corresponding to the ARTS-LLM workflow for tumor burden response assessment, treatment tolerability assessment, and integrated treatment status classification in patients receiving interventional treatment for hepatocellular carcinoma.
 
 The prompt logic, evidence boundaries, quantification rules, and structured output contracts are preserved from the study workflow. The public prompts are provided in English for an international readership. Prompt sets cited in the manuscript should be identified by a frozen GitHub release or commit hash rather than by version numbers in individual file names.
 
@@ -21,8 +21,8 @@ prompts/
 │   ├── symptom_adverse_event_reflection_prompt.txt
 │   ├── laboratory_adverse_event_reflection_prompt.txt
 │   └── laboratory_toxicity_assessment_prompt.txt
-└── integrated_assessment_report/
-    └── interpretable_integrated_assessment_report_prompt.txt
+└── integrated_treatment_status/
+    └── integrated_treatment_status_prompt.txt
 ```
 
 ## 1. Tumor burden response assessment
@@ -60,20 +60,20 @@ Treatment tolerability is implemented as a sequence of focused prompts covering 
 
 CTCAE v6.0 criteria were used as an external retrieval resource for adverse-event terminology and grading. The official CTCAE resource is not redistributed. The laboratory toxicity prompt evaluates coagulation/bleeding, cholestasis/biliary abnormalities, renal dysfunction/dehydration, infection/myelosuppression, and ALBI-related hepatic functional reserve.
 
-## 3. Interpretable Integrated Assessment Report
+## 3. Integrated Treatment Status
 
-**File:** `prompts/integrated_assessment_report/interpretable_integrated_assessment_report_prompt.txt`
+**File:** `prompts/integrated_treatment_status/integrated_treatment_status_prompt.txt`
 
 **Input:** DCR/ORR results, clinical adverse events with CTCAE grades and evidence, and five-domain laboratory toxicity results.
 
-**Process:** assign tumor-benefit grade `E` from DCR/ORR, adverse-event tolerance grade `A` from the highest clinical CTCAE grade, and organ-function tolerance grade `T` primarily from the pre/post ALBI-grade change while retaining the five laboratory toxicity domains as supporting evidence. Overall treatment tolerability is `S = min(A, T)`. The fixed E-by-S matrix then generates an interpretable integrated classification.
+**Process:** assign tumor-benefit grade `E` from DCR/ORR, adverse-event tolerance grade `A` from the highest clinical CTCAE grade, and organ-function tolerance grade `T` primarily from the pre/post ALBI-grade change while retaining the five laboratory toxicity domains as supporting evidence. Overall treatment tolerability is `S = min(A, T)`. The fixed E-by-S matrix then determines the integrated treatment status.
 
 **Formal classifications:**
 - `Favorable`: tumor benefit is present and overall tolerability is S2.
 - `Intermediate`: tumor benefit is present and overall tolerability is S1.
 - `Unfavorable`: disease control was not achieved (E0) or overall tolerability is S0.
 
-If the evidence is insufficient to determine a required benefit or tolerability level, the result is `Indeterminate` and physician review is requested. Indeterminate is not a fourth formal classification.
+If the evidence is insufficient to determine a required benefit or tolerability level, the status is `Indeterminate` and physician review is requested. Indeterminate is not a fourth formal classification.
 
 **Model:** DeepSeek-V4-Flash.
 
